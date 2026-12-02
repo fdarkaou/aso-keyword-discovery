@@ -1,0 +1,50 @@
+# Example: every Monday, list the searches your tracked app ranks for but you have not saved, plus new keyword ideas.
+# Disabled until you set the repository variable ENABLE_KEYWORD_DISCOVERY=true.
+# Secrets: PEEKPANDA_TOKEN (PeekPanda API key, required), DISCOVERY_WEBHOOK_URL (optional Slack or Discord webhook).
+# Variables: DISCOVERY_APP (optional: tracked app id, App Store ID or exact name; left out = your only tracked app),
+#            DISCOVERY_MAX_DIFFICULTY (optional shortlist filter).
+# Calls per run: up to 2 pages per source group (+1 list read unless DISCOVERY_APP is an app id), so at most 5. Read-only.
+name: keyword-discovery
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+jobs:
+  discovery:
+    if: vars.ENABLE_KEYWORD_DISCOVERY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/cache/restore@v4
+        with:
+          path: discovery.state.json
+          key: keyword-discovery-${{ github.run_id }}
+          restore-keys: keyword-discovery-
+      - name: keyword discovery triage
+        env:
+          PEEKPANDA_TOKEN: ${{ secrets.PEEKPANDA_TOKEN }}
+          DISCOVERY_APP: ${{ vars.DISCOVERY_APP }}
+          DISCOVERY_MAX_DIFFICULTY: ${{ vars.DISCOVERY_MAX_DIFFICULTY }}
+          DISCOVERY_WEBHOOK_URL: ${{ secrets.DISCOVERY_WEBHOOK_URL }}
+        run: |
+          set -- --state discovery.state.json --save discovery-run.json --add-file add-keywords.json
+          if [ -n "$DISCOVERY_APP" ]; then set -- "$@" --app "$DISCOVERY_APP"; fi
+          if [ -n "$DISCOVERY_MAX_DIFFICULTY" ]; then set -- "$@" --max-difficulty "$DISCOVERY_MAX_DIFFICULTY"; fi
+          if [ -n "$DISCOVERY_WEBHOOK_URL" ]; then set -- "$@" --webhook "$DISCOVERY_WEBHOOK_URL"; fi
+          node cli.js "$@" >> "$GITHUB_STEP_SUMMARY"
+          node cli.js --file discovery-run.json --format csv > keyword-discovery.csv
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: discovery.state.json
+          key: keyword-discovery-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keyword-discovery-${{ github.run_id }}
+          path: |
+            discovery-run.json
+            keyword-discovery.csv
+            add-keywords.json

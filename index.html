@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASO keyword discovery triage: searches you rank for but never saved</title>
+<meta name="description" content="Paste a saved PeekPanda keyword discovery run and sort the App Store searches your app already ranks for but you have not saved, plus derived keyword ideas: page-one, within-reach and deeper bands, popularity vs difficulty map, an opportunity shortlist and a ready add_keywords body. Runs in your browser.">
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #1b1b1f; }
+  textarea { width: 100%; min-height: 140px; font: 13px ui-monospace, monospace; box-sizing: border-box; }
+  button, select, input { padding: .4rem .7rem; margin: .4rem .4rem .4rem 0; }
+  button { cursor: pointer; } input[type=number] { width: 4.5rem; }
+  table { border-collapse: collapse; margin: .5rem 0; font-size: 13px; width: 100%; }
+  th, td { border-bottom: 1px solid #ddd; padding: .35rem .5rem; text-align: left; vertical-align: top; }
+  .muted { color: #777; } .err { color: #cf222e; white-space: pre-wrap; } .wrap { overflow-x: auto; }
+  .cards { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+  .card { border: 1px solid #ddd; border-radius: 6px; padding: .4rem .7rem; min-width: 6rem; } .card b { display: block; font-size: 20px; }
+  pre { background: #f6f8fa; padding: .75rem; overflow-x: auto; font-size: 13px; }
+  svg text { font: 11px system-ui, sans-serif; fill: #555; }
+  .obs { fill: #0969da; } .der { fill: #bf8700; } .pick { stroke: #1b1b1f; stroke-width: 2; }
+  footer { margin-top: 2.5rem; font-size: 13px; color: #555; } a { color: #0969da; }
+</style>
+</head>
+<body>
+<h1>ASO keyword discovery triage</h1>
+<p>Your app already shows up in App Store searches you never saved, and there are keyword ideas you have not looked at. <a href="https://peekpanda.com">PeekPanda</a> lists both through <a href="https://peekpanda.com/docs/get-aso-keyword-discovery">keyword discovery</a> for each tracked iOS app: <b>observed</b> rankings you have not saved and <b>derived</b> ideas. Paste a saved run and this page sorts them into page one, within reach and further down, maps popularity against difficulty, and builds a shortlist with the body to save it. Nothing leaves your browser; this page never calls the API.</p>
+<p class="muted">Positions are observed search result order (US App Store), not native ranks. Popularity is Apple's weekly score (1-100) or PeekPanda's estimate tier, never a search count. Opportunity = popularity × (100 − difficulty) ÷ 100, only with Apple's score.</p>
+<label for="raw"><b>Saved run or one keyword discovery answer</b></label>
+<textarea id="raw" spellcheck="false" placeholder="The file the command-line version writes with --save, or one answer of GET /v1/aso/apps/{appId}/keyword-discovery"></textarea>
+<div>
+  <button id="go">Triage</button>
+  <button id="ex">Load example data</button>
+  <label>Shortlist <input id="pick" type="number" min="1" max="100" value="10"></label>
+  <label>Min popularity <input id="minp" type="number" min="0" max="100" placeholder="any"></label>
+  <label>Max difficulty <input id="maxd" type="number" min="0" max="100" placeholder="any"></label>
+  <button id="csv" disabled>Download CSV</button>
+</div>
+<div id="err" class="err"></div>
+<div id="out"></div>
+
+<h2>Where to get the JSON</h2>
+<p>Run the command-line version with <code>--save run.json</code> and paste that file, or paste one answer of <a href="https://peekpanda.com/docs/get-aso-keyword-discovery">GET /v1/aso/apps/{appId}/keyword-discovery</a> (scope <code>context:read</code>, <code>sourceGroup=observed</code> or <code>derived</code>; app ids come from <a href="https://peekpanda.com/docs/list-aso-apps">GET /v1/aso/apps</a>). Each page is one call toward your plan's daily API and MCP allowance and never collects. From an MCP client the same read is the <code>aso</code> tool, action <code>discover</code>.</p>
+<pre>export PEEKPANDA_TOKEN=...   # never commit it
+node cli.js --app "Your app" --save run.json --add-file add.json
+node cli.js --app "Your app" --state discovery.state.json --webhook "$SLACK_WEBHOOK_URL"   # weekly</pre>
+
+<footer>Open source (MIT): <a href="https://github.com/fdarkaou/aso-keyword-discovery">github.com/fdarkaou/aso-keyword-discovery</a> · mirror on <a href="https://codeberg.org/peekpanda/aso-keyword-discovery">Codeberg</a>. Not affiliated with Apple. The example data is made up.</footer>
+
+<script type="module">
+import { buildReport, addBody, toCsv, BANDS } from './discovery.js';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const cell = (v) => (v == null || v === '' ? '<span class="muted">–</span>' : esc(v));
+let last = null;
+
+function readRun() {
+  const j = JSON.parse($('raw').value);
+  if (j && j.groups) return j;
+  if (j && Array.isArray(j.data)) return { app: {}, groups: { [j.phase === 'derived' ? 'derived' : 'observed']: { pages: [j] } } };
+  throw new Error('expected a saved run (with "groups") or one discovery answer (with "data")');
+}
+const n = (id) => ($(id).value === '' ? null : Number($(id).value));
+
+function scatter(rep) {
+  const pts = rep.rows.filter((r) => r.popularity != null && r.difficulty != null);
+  if (!pts.length) return '<p class="muted">No phrase has both Apple\'s popularity score and a difficulty, so there is nothing to map.</p>';
+  const W = 640, H = 300, P = 34, x = (d) => P + (d / 100) * (W - 2 * P), y = (p) => H - P - (p / 100) * (H - 2 * P);
+  const picked = new Set(rep.shortlist.map((r) => r.group + ':' + r.query));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Popularity against difficulty">`;
+  s += `<line x1="${P}" y1="${H - P}" x2="${W - P}" y2="${H - P}" stroke="#ccc"/><line x1="${P}" y1="${P}" x2="${P}" y2="${H - P}" stroke="#ccc"/>`;
+  s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle">difficulty →</text><text x="10" y="${P - 10}">popularity ↑</text>`;
+  for (const t of [0, 50, 100]) s += `<text x="${x(t)}" y="${H - P + 14}" text-anchor="middle">${t}</text><text x="${P - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`;
+  for (const r of pts) s += `<circle cx="${x(r.difficulty).toFixed(1)}" cy="${y(r.popularity).toFixed(1)}" r="6" class="${r.group === 'observed' ? 'obs' : 'der'}${picked.has(r.group + ':' + r.query) ? ' pick' : ''}" opacity=".8"><title>${esc(r.query)} · popularity ${r.popularity} · difficulty ${r.difficulty}${r.position != null ? ' · #' + r.position : ''}</title></circle>`;
+  s += '</svg><p class="muted"><span style="color:#0969da">●</span> observed · <span style="color:#bf8700">●</span> derived idea · outlined = shortlisted. Top left is popular and easy.</p>';
+  return s;
+}
+
+function render() {
+  $('err').textContent = '';
+  try {
+    const rep = buildReport(readRun(), { pick: n('pick') ?? 10, minPopularity: n('minp'), maxDifficulty: n('maxd') });
+    last = rep; $('csv').disabled = false;
+    const o = rep.groups.observed, d = rep.groups.derived;
+    let h = `<h2>${esc(rep.app.name ?? rep.app.id ?? 'Tracked app')}</h2><div class="cards">`;
+    if (o) { h += `<div class="card"><b>${o.rows}</b>observed, unsaved</div>`; for (const b of ['page1', 'reach', 'deep']) h += `<div class="card"><b>${o.bands[b]}</b>${esc(BANDS[b])}</div>`; }
+    if (d) h += `<div class="card"><b>${d.rows}</b>derived ideas</div>`;
+    h += `<div class="card"><b>${rep.shortlist.length}</b>shortlisted</div></div>`;
+    for (const [g, s] of Object.entries(rep.groups)) { if (s.empty) h += `<p class="muted">${g}: no rows yet.</p>`; if (s.truncated) h += `<p class="muted">${g}: more pages were not read.</p>`; }
+    for (const u of rep.unreadable) h += `<p class="err">${u.count} ${u.group} rows without a phrase were left out (fields: ${esc(u.fields.join(' | '))}).</p>`;
+    h += scatter(rep);
+    h += '<h3>Shortlist to save</h3>';
+    if (rep.shortlist.length) {
+      h += '<div class="wrap"><table><tr><th>#</th><th>Keyword</th><th>From</th><th>Position</th><th>Popularity</th><th>Difficulty</th><th>Opportunity</th><th>#1 other app</th></tr>';
+      rep.shortlist.forEach((r, i) => (h += `<tr><td>${i + 1}</td><td>${esc(r.query)}</td><td>${r.group}</td><td>${r.position != null ? '#' + r.position : cell(null)}</td><td>${cell(r.popularityLabel)}</td><td>${cell(r.difficulty)}</td><td><b>${r.opportunity}</b></td><td>${r.topApp ? esc(r.topApp.name) + ' #' + r.topApp.position : cell(null)}</td></tr>`));
+      h += `</table></div><p>Body for <code>POST /v1/aso/apps/${esc(rep.app.id ?? '{appId}')}/keywords</code> (MCP <code>manage_aso</code> · <code>add_keywords</code>, scope <code>content:write</code>; see <a href="https://peekpanda.com/docs/add-aso-keywords">add ASO keywords</a>). This page never sends it. An app tracks at most 100 keywords.</p><pre id="body">${esc(JSON.stringify(addBody(rep), null, 2))}</pre>`;
+    } else h += '<p class="muted">Nothing qualifies: the shortlist needs Apple\'s popularity score and a difficulty, within your filters.</p>';
+    if (rep.estimateOnlyTop.length) h += `<p class="muted">Estimate-only phrases worth a look: ${rep.estimateOnlyTop.map((r) => esc(r.query) + ' (' + esc(r.popularityLabel) + ')').join(', ')}.</p>`;
+    const table = (rows, withPos) => '<div class="wrap"><table><tr><th>Keyword</th>' + (withPos ? '<th>Position</th><th>Apps ahead</th>' : '') + '<th>Results</th><th>Popularity</th><th>Difficulty</th><th>Opportunity</th><th>#1 other app</th></tr>' + rows.map((r) => `<tr><td>${esc(r.query)}</td>${withPos ? `<td>${r.position != null ? '#' + r.position : cell(null)}</td><td>${cell(r.aheadCount)}</td>` : ''}<td>${cell(r.resultCount)}</td><td>${cell(r.popularityLabel)}</td><td>${cell(r.difficulty)}</td><td>${cell(r.opportunity)}</td><td>${r.topApp ? esc(r.topApp.name) + ' #' + r.topApp.position : cell(null)}</td></tr>`).join('') + '</table></div>';
+    const obs = rep.rows.filter((r) => r.group === 'observed');
+    for (const b of Object.keys(BANDS)) { const xs = obs.filter((r) => r.band === b); if (xs.length) h += `<h3>${esc(BANDS[b])} · ${xs.length}</h3>` + table(xs, true); }
+    const der = rep.rows.filter((r) => r.group === 'derived');
+    if (der.length) h += `<h3>Derived ideas · ${der.length}</h3>` + table(der, false);
+    $('out').innerHTML = h;
+  } catch (e) { last = null; $('csv').disabled = true; $('out').innerHTML = ''; $('err').textContent = 'Could not read that JSON: ' + e.message; }
+}
+
+async function example() { $('raw').value = await (await fetch('examples/run.json')).text(); render(); }
+$('go').onclick = render; $('ex').onclick = example;
+for (const id of ['pick', 'minp', 'maxd']) $(id).onchange = () => $('raw').value && render();
+$('csv').onclick = () => { if (!last) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toCsv(last)], { type: 'text/csv' })); a.download = 'keyword-discovery.csv'; a.click(); };
+if (location.hash === '#example') example();
+</script>
+</body>
+</html>

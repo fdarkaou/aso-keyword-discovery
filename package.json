@@ -1,0 +1,14 @@
+{
+  "name": "aso-keyword-discovery",
+  "version": "1.0.0",
+  "description": "Triage the App Store searches your app already ranks for but you have not saved, plus PeekPanda's derived keyword ideas: page-one / within-reach / deeper bands, opportunity-ranked shortlist, a ready add_keywords body, weekly diff and an optional Slack or Discord post.",
+  "type": "module",
+  "bin": { "aso-keyword-discovery": "cli.js" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "author": "Fekri Darkaoui",
+  "repository": { "type": "git", "url": "https://github.com/fdarkaou/aso-keyword-discovery.git" },
+  "homepage": "https://fdarkaou.github.io/aso-keyword-discovery/",
+  "keywords": ["app-store", "aso", "ios", "keyword-research", "keyword-discovery", "app-store-optimization", "mcp", "peekpanda"]
+}

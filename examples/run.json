@@ -1,0 +1,623 @@
+{
+  "generatedAt": "2026-11-30T07:00:00.000Z",
+  "app": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "storeId": "0000000001",
+    "name": "Example Dream Diary",
+    "role": "mine",
+    "lastRefreshedAt": "2026-11-30T05:40:00.000Z"
+  },
+  "search": null,
+  "groups": {
+    "observed": {
+      "pages": [
+        {
+          "phase": "observed",
+          "data": [
+            {
+              "query": "dream journal",
+              "position": 6,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 180,
+              "apps": [
+                {
+                  "storeId": "1000000018",
+                  "position": 1,
+                  "name": "Lucid Notes",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 6,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 62
+              },
+              "demand": {
+                "score": 48,
+                "tier": 3,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "dream diary",
+              "position": 3,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 120,
+              "apps": [
+                {
+                  "storeId": "1000000014",
+                  "position": 1,
+                  "name": "Dreamly",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 3,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 44
+              },
+              "demand": {
+                "score": 31,
+                "tier": 2,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "sleep journal",
+              "position": 14,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 210,
+              "apps": [
+                {
+                  "storeId": "1000000020",
+                  "position": 1,
+                  "name": "Sleep Log Pro",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 14,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 51
+              },
+              "demand": {
+                "score": 40,
+                "tier": 2,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "lucid dreaming",
+              "position": 22,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 160,
+              "apps": [
+                {
+                  "storeId": "1000000018",
+                  "position": 1,
+                  "name": "Lucid Notes",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 22,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 70
+              },
+              "demand": {
+                "score": 52,
+                "tier": 3,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "dream meaning",
+              "position": 18,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 240,
+              "apps": [
+                {
+                  "storeId": "1000000026",
+                  "position": 1,
+                  "name": "Dream Dictionary AI",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 18,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 58
+              },
+              "demand": {
+                "score": 61,
+                "tier": 4,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "dream tracker",
+              "position": 9,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 90,
+              "apps": [
+                {
+                  "storeId": "1000000014",
+                  "position": 1,
+                  "name": "Dreamly",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 9,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 33
+              },
+              "demand": null,
+              "popularityEstimate": {
+                "tier": "low",
+                "method": "peekpanda_popularity_estimate",
+                "country": "us",
+                "estimatedAt": "2026-11-30T06:00:00.000Z",
+                "modelTrainedAt": "2026-11-29T00:30:00.000Z"
+              }
+            }
+          ],
+          "nextCursor": "c2"
+        },
+        {
+          "phase": "observed",
+          "data": [
+            {
+              "query": "nightmare journal",
+              "position": 27,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 40,
+              "apps": [
+                {
+                  "storeId": "1000000018",
+                  "position": 1,
+                  "name": "Calm Nights",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 27,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 20
+              },
+              "demand": null,
+              "popularityEstimate": {
+                "tier": "very_low",
+                "method": "peekpanda_popularity_estimate",
+                "country": "us",
+                "estimatedAt": "2026-11-30T06:00:00.000Z",
+                "modelTrainedAt": "2026-11-29T00:30:00.000Z"
+              }
+            },
+            {
+              "query": "dream interpretation",
+              "position": 41,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 240,
+              "apps": [
+                {
+                  "storeId": "1000000026",
+                  "position": 1,
+                  "name": "Dream Dictionary AI",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 41,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 66
+              },
+              "demand": {
+                "score": 57,
+                "tier": 3,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "sleep diary app",
+              "position": 35,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 150,
+              "apps": [
+                {
+                  "storeId": "1000000020",
+                  "position": 1,
+                  "name": "Sleep Log Pro",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 35,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 39
+              },
+              "demand": {
+                "score": 24,
+                "tier": 2,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "morning journal",
+              "position": 63,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 240,
+              "apps": [
+                {
+                  "storeId": "1000000014",
+                  "position": 1,
+                  "name": "Daybook",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 63,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 72
+              },
+              "demand": {
+                "score": 45,
+                "tier": 3,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "dream log",
+              "position": 12,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 75,
+              "apps": [
+                {
+                  "storeId": "1000000014",
+                  "position": 1,
+                  "name": "Dreamly",
+                  "isSubject": false,
+                  "inCatalogue": true
+                },
+                {
+                  "storeId": "0000000001",
+                  "position": 12,
+                  "name": "Example Dream Diary",
+                  "isSubject": true,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 28
+              },
+              "demand": null,
+              "popularityEstimate": {
+                "tier": "medium",
+                "method": "peekpanda_popularity_estimate",
+                "country": "us",
+                "estimatedAt": "2026-11-30T06:00:00.000Z",
+                "modelTrainedAt": "2026-11-29T00:30:00.000Z"
+              }
+            },
+            {
+              "query": "recurring dreams",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 60,
+              "apps": [],
+              "difficulty": null,
+              "demand": null,
+              "popularityEstimate": {
+                "tier": "low",
+                "method": "peekpanda_popularity_estimate",
+                "country": "us",
+                "estimatedAt": "2026-11-30T06:00:00.000Z",
+                "modelTrainedAt": "2026-11-29T00:30:00.000Z"
+              }
+            }
+          ],
+          "nextCursor": null
+        }
+      ],
+      "truncated": false
+    },
+    "derived": {
+      "pages": [
+        {
+          "phase": "derived",
+          "data": [
+            {
+              "query": "dream analysis ai",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 140,
+              "apps": [
+                {
+                  "storeId": "1000000026",
+                  "position": 1,
+                  "name": "Dream Dictionary AI",
+                  "isSubject": false,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 47
+              },
+              "demand": {
+                "score": 38,
+                "tier": 2,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "dream symbols",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 200,
+              "apps": [
+                {
+                  "storeId": "1000000026",
+                  "position": 1,
+                  "name": "Dream Dictionary AI",
+                  "isSubject": false,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 55
+              },
+              "demand": {
+                "score": 44,
+                "tier": 3,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "lucid dream app",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 120,
+              "apps": [
+                {
+                  "storeId": "1000000018",
+                  "position": 1,
+                  "name": "Lucid Notes",
+                  "isSubject": false,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 61
+              },
+              "demand": {
+                "score": 35,
+                "tier": 2,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "dream notebook",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 30,
+              "apps": [
+                {
+                  "storeId": "1000000014",
+                  "position": 1,
+                  "name": "Dreamly",
+                  "isSubject": false,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 18
+              },
+              "demand": null,
+              "popularityEstimate": {
+                "tier": "low",
+                "method": "peekpanda_popularity_estimate",
+                "country": "us",
+                "estimatedAt": "2026-11-30T06:00:00.000Z",
+                "modelTrainedAt": "2026-11-29T00:30:00.000Z"
+              }
+            },
+            {
+              "query": "sleep talk recorder",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 180,
+              "apps": [
+                {
+                  "storeId": "1000000017",
+                  "position": 1,
+                  "name": "Sleep Talk",
+                  "isSubject": false,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 64
+              },
+              "demand": {
+                "score": 29,
+                "tier": 2,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            },
+            {
+              "query": "reality check app",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 25,
+              "apps": [],
+              "difficulty": {
+                "score": 12
+              },
+              "demand": null,
+              "popularityEstimate": {
+                "tier": "very_low",
+                "method": "peekpanda_popularity_estimate",
+                "country": "us",
+                "estimatedAt": "2026-11-30T06:00:00.000Z",
+                "modelTrainedAt": "2026-11-29T00:30:00.000Z"
+              }
+            },
+            {
+              "query": "dream sharing",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 15,
+              "apps": [],
+              "difficulty": null,
+              "demand": null,
+              "popularityEstimate": {
+                "tier": "medium",
+                "method": "peekpanda_popularity_estimate",
+                "country": "us",
+                "estimatedAt": "2026-11-30T06:00:00.000Z",
+                "modelTrainedAt": "2026-11-29T00:30:00.000Z"
+              }
+            },
+            {
+              "query": "remember dreams",
+              "position": null,
+              "observedAt": "2026-11-30T06:00:00.000Z",
+              "resultCount": 50,
+              "apps": [
+                {
+                  "storeId": "1000000014",
+                  "position": 1,
+                  "name": "Dreamly",
+                  "isSubject": false,
+                  "inCatalogue": true
+                }
+              ],
+              "difficulty": {
+                "score": 30
+              },
+              "demand": {
+                "score": 22,
+                "tier": 2,
+                "country": "us",
+                "periodStart": "2026-11-22",
+                "periodEnd": "2026-11-28",
+                "observedAt": "2026-11-30T06:00:00.000Z"
+              },
+              "popularityEstimate": null
+            }
+          ],
+          "nextCursor": null
+        }
+      ],
+      "truncated": false
+    }
+  }
+}
